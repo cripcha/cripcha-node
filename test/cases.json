@@ -1,0 +1,55 @@
+{
+    "comment": "Cases every SDK must pass (its tests read this file). request: what the SDK sends to POST <api>/siteverify (form encoded); response: what the API answers; expected: the result the SDK returns. No HTTP call at all for an empty token.",
+    "token_field": "cripcha-response",
+    "default_api_url": "https://cripcha.crispy-medias.fr/api/v1",
+    "test_keys": {
+        "sitekey_pass": "ck_test_always_pass",
+        "sitekey_fail": "ck_test_always_fail",
+        "secret_pass": "cs_test_always_pass",
+        "secret_fail": "cs_test_always_fail"
+    },
+    "cases": [
+        {
+            "name": "accepted",
+            "token": "abc.def.42.800",
+            "response": {"status": 200, "body": "{\"success\":true,\"challenge_ts\":\"2026-11-24T21:00:00+00:00\",\"sitekey\":\"ck_0123456789abcdef01234567\"}"},
+            "expected": {"success": true, "error_codes": [], "challenge_ts": "2026-11-24T21:00:00+00:00", "sitekey": "ck_0123456789abcdef01234567"}
+        },
+        {
+            "name": "refused",
+            "token": "abc.def.42.800",
+            "response": {"status": 200, "body": "{\"success\":false,\"error-codes\":[\"timeout-or-duplicate\"]}"},
+            "expected": {"success": false, "error_codes": ["timeout-or-duplicate"], "challenge_ts": null, "sitekey": null}
+        },
+        {
+            "name": "empty token: no request",
+            "token": "",
+            "response": null,
+            "expected": {"success": false, "error_codes": ["missing-input-response"], "challenge_ts": null, "sitekey": null}
+        },
+        {
+            "name": "server error",
+            "token": "abc.def.42.800",
+            "response": {"status": 503, "body": "Service Unavailable"},
+            "expected": {"success": false, "error_codes": ["bad-response"], "challenge_ts": null, "sitekey": null}
+        },
+        {
+            "name": "not JSON",
+            "token": "abc.def.42.800",
+            "response": {"status": 200, "body": "<html>"},
+            "expected": {"success": false, "error_codes": ["bad-response"], "challenge_ts": null, "sitekey": null}
+        },
+        {
+            "name": "success not strictly true",
+            "token": "abc.def.42.800",
+            "response": {"status": 200, "body": "{\"success\":\"true\"}"},
+            "expected": {"success": false, "error_codes": [], "challenge_ts": null, "sitekey": null}
+        },
+        {
+            "name": "network error",
+            "token": "abc.def.42.800",
+            "response": "network-error",
+            "expected": {"success": false, "error_codes": ["network-error"], "challenge_ts": null, "sitekey": null}
+        }
+    ]
+}

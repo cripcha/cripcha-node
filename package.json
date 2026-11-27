@@ -1,0 +1,52 @@
+{
+  "name": "@cripcha/node",
+  "version": "1.0.3",
+  "description": "Server side check of Cripcha tokens (Express, Fastify, Next.js): the privacy-first, cookie-free captcha hosted in the EU",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "captcha",
+    "cripcha",
+    "anti-spam",
+    "gdpr",
+    "express",
+    "nextjs"
+  ],
+  "homepage": "https://cripcha.crispy-medias.fr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cripcha/cripcha-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cripcha/cripcha-node/issues",
+    "email": "contact@crispy-medias.fr"
+  },
+  "author": "Crispy Medias <contact@crispy-medias.fr> (https://crispy-medias.fr)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
